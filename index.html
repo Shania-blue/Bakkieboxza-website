@@ -678,6 +678,11 @@
           </div>
 
           <div class="form-group">
+            <label for="custEmail">Email Address</label>
+            <input type="email" id="custEmail" autocomplete="email" placeholder="e.g. thandi@example.com" />
+          </div>
+
+          <div class="form-group">
             <label for="moveDate">Move Date</label>
             <input type="date" id="moveDate" />
           </div>
@@ -983,6 +988,7 @@
 
     function sendWhatsAppQuote() {
       const name = document.getElementById('custName').value.trim() || "Not provided";
+      const email = document.getElementById('custEmail').value.trim() || "Not provided";
       const date = document.getElementById('moveDate').value || "Flexible";
       const pickup = document.getElementById('pickupArea').value.trim() || "Not specified";
       const dropoff = document.getElementById('dropoffArea').value.trim() || "Not specified";
@@ -996,6 +1002,7 @@
       const msg =
 `Hi BakkieBoxZA! I'd like a quote for a move:
 - Customer: ${name}
+- Email: ${email}
 - Date: ${date}
 - From -> To: ${pickup} -> ${dropoff}
 - Package: ${pkg}
