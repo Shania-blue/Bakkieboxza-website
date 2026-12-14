@@ -82,6 +82,7 @@
       justify-content: space-between;
       align-items: center;
       height: 74px;
+      position: relative;
     }
 
     .brand {
@@ -110,6 +111,24 @@
 
     nav a:hover {
       color: var(--yellow-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--sky-border);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
     }
 
     .btn {
@@ -284,7 +303,10 @@
       color: var(--navy);
     }
 
-    select, input {
+    select, input:not([type="checkbox"]) {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
       padding: 10px 12px;
       border: 1.5px solid #cdd9ee;
       border-radius: 10px;
@@ -319,6 +341,9 @@
 
     .addon-chip input {
       accent-color: var(--yellow);
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
     }
 
     .info-banner {
@@ -603,15 +628,207 @@
       color: #b7c9e8;
     }
 
+    section[id] {
+      scroll-margin-top: 88px;
+    }
+
     @media (max-width: 960px) {
-      .hero-grid, .grid-4, .grid-3, .trust-grid, .footer-grid, .req-box {
+      .hero-grid, .req-box {
         grid-template-columns: 1fr;
       }
+
+      .grid-4, .grid-3, .trust-grid, .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       nav {
         display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 14px;
+        border: 1px solid var(--sky-border);
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: 0 12px 28px rgba(11, 37, 89, 0.14);
       }
+
+      nav.is-open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 12px 4px;
+      }
+
+      nav a + a {
+        border-top: 1px solid var(--sky-border);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
       .hero h1 {
         font-size: 2.1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .top-bar {
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
+      .top-bar .container {
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .top-bar span {
+        width: 100%;
+      }
+
+      .nav-wrap {
+        gap: 8px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: 1.08rem;
+      }
+
+      .brand svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-wrap > .btn {
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 38px 0 44px;
+      }
+
+      .hero-grid {
+        gap: 26px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.1rem);
+      }
+
+      .hero p.lead {
+        font-size: 1rem;
+      }
+
+      .hero-truck {
+        max-height: 190px;
+      }
+
+      .request-card {
+        padding: 20px;
+        border-radius: 16px;
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-group {
+        min-width: 0;
+      }
+
+      .addon-chip {
+        min-height: 42px;
+      }
+
+      .info-banner {
+        overflow-wrap: anywhere;
+      }
+
+      .grid-4, .grid-3, .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .trust-grid {
+        gap: 14px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .section-head {
+        margin-bottom: 26px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.6rem, 7vw, 2rem);
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .card > .btn {
+        width: 100%;
+      }
+
+      .req-box {
+        padding: 18px;
+        gap: 20px;
+      }
+
+      details {
+        padding: 14px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        padding: 0 12px;
+      }
+
+      .brand {
+        font-size: 0.94rem;
+      }
+
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-wrap > .btn {
+        padding: 9px 10px;
+        font-size: 0.82rem;
+      }
+
+      .menu-toggle {
+        width: 40px;
+        height: 40px;
+      }
+
+      .request-card {
+        padding: 16px;
+      }
+
+      .trust-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
@@ -637,12 +854,17 @@
         </svg>
         <span>BAKKIEBOXZA</span>
       </a>
-      <nav>
+      <nav id="site-navigation" aria-label="Main navigation">
         <a href="#packages">Our Prices</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#booking-info">Deposit &amp; EFT</a>
         <a href="#faq">FAQ</a>
       </nav>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
       <a href="#quote-builder" class="btn btn-yellow">Book Now</a>
     </div>
   </header>
@@ -974,6 +1196,32 @@
   </footer>
 
   <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteNavigation = document.getElementById('site-navigation');
+
+    function closeNavigation() {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      siteNavigation.classList.remove('is-open');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+      siteNavigation.classList.toggle('is-open', !isExpanded);
+    });
+
+    siteNavigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeNavigation);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeNavigation();
+      }
+    });
+
     // Default moving date to tomorrow
     const dateInput = document.getElementById('moveDate');
     const tomorrow = new Date();
